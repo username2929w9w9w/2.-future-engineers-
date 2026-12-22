@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مجلة مهندسون المستقبل | الحوسبة الطرفية والمدن الذكية</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --secondary: #1a659e;
+      --accent: #009688;
+      --gold: #d97706;
+      --light-bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    .ministry-tag {
+      font-size: 0.88rem;
+      opacity: 0.9;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.3px;
+    }
+
+    header .group-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-weight: bold;
+      padding: 0.35rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      max-width: 760px;
+      margin: 0 auto 1.2rem auto;
+    }
+
+    .meta-bar {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1rem 1.4rem;
+      border-radius: 10px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      max-width: 900px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+    }
+
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.65rem 0.8rem;
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    nav button:hover {
+      background: #e0f2fe;
+      color: var(--primary);
+    }
+
+    nav button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.7rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+    }
+
+    .author-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #f0f9ff;
+      border-right: 4px solid var(--secondary);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .author-banner span.student-name {
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .author-banner span.q-tag {
+      background: var(--secondary);
+      color: #fff;
+      padding: 0.2rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e0f2fe;
+    }
+
+    .card h3 {
+      color: var(--secondary);
+      font-size: 1.12rem;
+      margin: 1.2rem 0 0.5rem 0;
+    }
+
+    .highlight-note {
+      background: #f0fdfa;
+      border-right: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      font-weight: 500;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.2rem;
+      margin: 1rem 0;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .info-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    .info-box ul {
+      padding-right: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .info-box li {
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-step {
+      background: #f8fafc;
+      border-right: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+    }
+
+    .summary-step strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 1.02rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: right;
+      padding: 0.8rem;
+    }
+
+    td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .stat-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 1.75rem;
+      font-weight: bold;
+      color: var(--primary);
+      display: block;
+    }
+
+    .sim-box {
+      margin: 1.2rem 0;
+      padding: 1.2rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .sim-box input[type="range"] {
+      width: 100%;
+      margin: 0.8rem 0;
+      accent-color: var(--secondary);
+    }
+
+    .bar-wrap {
+      background: #e2e8f0;
+      border-radius: 6px;
+      height: 24px;
+      overflow: hidden;
+      margin: 0.4rem 0 1rem 0;
+    }
+
+    .bar-fill {
+      background: var(--secondary);
+      height: 100%;
+      color: #fff;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      padding-right: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .btn-action {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-action:hover {
+      background: var(--primary);
+    }
+
+    .result-panel {
+      margin-top: 1.2rem;
+      padding: 1.2rem;
+      background: #f0fdfa;
+      border: 1px solid #5eead4;
+      border-radius: 8px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 3rem;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="ministry-tag">وزارة التربية والتعليم والتعليم الفني • نظام البكالوريا المصرية (الصف الثاني الثانوي)</div>
+    <div class="group-badge">المجلة الإلكترونية لمجموعة: مهندسون المستقبل</div>
+    <h1>الحوسبة الطرفية والمدن الذكية</h1>
+    <p>كيف تساهم الحوسبة الطرفية في جعل المدن الذكية أسرع وأكثر كفاءة وأمانًا؟</p>
+    <div class="meta-bar">
+      <div class="meta-row">
+        <span><strong>المدرسة:</strong> الدكتور أحمد بهجت الثانوية الإعدادية بنين / إدارة الهرم</span>
+        <span><strong>المادة:</strong> برمجة وذكاء اصطناعي</span>
+      </div>
+      <div class="meta-row">
+        <span><strong>إشراف المعلم:</strong> أ. أسماء الزيان</span>
+        <span><strong>تاريخ البدء:</strong> 8 / 12 / 2026</span>
+        <span><strong>موعد التسليم:</strong> 29 / 3 / 2027</span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showTab('sec0', this)">بطاقة المشروع والفريق</button>
+    <button onclick="showTab('sec1', this)">1. المفهوم والسحابة</button>
+    <button onclick="showTab('sec2', this)">2. الاستشعار و IoT</button>
+    <button onclick="showTab('sec3', this)">3. المزايا وأمن البيانات</button>
+    <button onclick="showTab('sec4', this)">4. تطبيقات المدن الذكية</button>
+    <button onclick="showTab('sec5', this)">5. الذكاء الاصطناعي و 5G</button>
+    <button onclick="showTab('sec6', this)">6. الخاتمة والملخص الشامل</button>
+  </nav>
+
+  <main>
+    <!-- تبويب بطاقة المشروع -->
+    <div id="sec0" class="section active">
+      <div class="card">
+        <h2>السؤال البحثي الرئيسي وأسباب اختياره</h2>
+        <div class="highlight-note">
+          <strong>السؤال البحثي الرئيسي:</strong> كيف تساهم الحوسبة الطرفية في جعل المدن الذكية أسرع وأكثر كفاءة وأمانًا؟
+        </div>
+        <div class="grid-2">
+          <div class="info-box">
+            <h4>أسباب اختيار المجموعة للموضوع</h4>
+            <ul>
+              <li>المدن الذكية مثل <strong>العاصمة الإدارية الجديدة</strong> و<strong>نيوم</strong> أصبحت جزءًا أساسيًا من مستقبلنا.</li>
+              <li>الحوسبة الطرفية تقلل زمن الاستجابة بشكل كبير مقارنة بالحوسبة السحابية.</li>
+              <li>لها تطبيقات حياتية ملموسة في إدارة المرور، ترشيد الطاقة، وإدارة النفايات.</li>
+              <li>المصادر العلمية والتقنية عنها متوفرة وحديثة.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h4>صلة المشروع بالمقرر ونواتج التعلم</h4>
+            <ul>
+              <li>شرح مبادئ الذكاء الاصطناعي والتعلم العميق وتطبيقاتها.</li>
+              <li>الربط بين الحوسبة الطرفية والسحابية وإنترنت الأشياء (IoT) في المدن الذكية.</li>
+              <li>التعرف على مخاطر أمن البيانات وطرق حمايتها.</li>
+              <li>تطبيق أنواع الوسائط وتجربة المستخدم في تصميم مجلة إلكترونية تفاعلية.</li>
+              <li>مراعاة القضايا الأخلاقية للذكاء الاصطناعي وتنمية مهارات العمل الجماعي.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>فريق "مهندسون المستقبل" وتوزيع الأسئلة الفرعية</h2>
+        <p>تم تقسيم محاور البحث والمجلة الإلكترونية بالتساوي بين أعضاء الفريق الخمسة لضمان التكامل والعمل الجماعي:</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">اسم الطالب</th>
+              <th>السؤال الفرعي المكلف به</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. يوسف شعبان ربيع توفيق</strong></td>
+              <td>ما هي الحوسبة الطرفية وكيف تختلف عن الحوسبة السحابية؟</td>
+            </tr>
+            <tr>
+              <td><strong>2. يوسف عماد حمزة</strong></td>
+              <td>ما دور أجهزة الاستشعار وإنترنت الأشياء (IoT) في المدن الذكية؟</td>
+            </tr>
+            <tr>
+              <td><strong>3. عصام أبو العلا أحمد</strong></td>
+              <td>ما مزايا الحوسبة الطرفية وتحدياتها (خاصة أمن البيانات)؟</td>
+            </tr>
+            <tr>
+              <td><strong>4. يوسف محمد صابر</strong></td>
+              <td>ما أهم تطبيقات الحوسبة الطرفية في المدن الذكية؟</td>
+            </tr>
+            <tr>
+              <td><strong>5. أحمد محمد سعد</strong></td>
+              <td>ما دور الذكاء الاصطناعي وشبكات الـ 5G والقضايا الأخلاقية في مستقبل هذه التقنية؟</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- السؤال الأول: يوسف شعبان ربيع توفيق -->
+    <div id="sec1" class="section">
+      <div class="card">
+        <div class="author-banner">
+          <span>إعداد الطالب: <span class="student-name">يوسف شعبان ربيع توفيق</span></span>
+          <span class="q-tag">السؤال الفرعي الأول</span>
+        </div>
+        <h2>ما هي الحوسبة الطرفية وكيف تختلف عن الحوسبة السحابية؟</h2>
+        <p><strong>الحوسبة الطرفية (Edge Computing):</strong> هي نموذج معماري حديث لمعالجة البيانات يتم فيه تحليل البيانات بالقرب من مصدر توليدها (مثل الكاميرات، الإشارات المرورية، أو السيارات الذكية) بدلاً من إرسالها عبر مسافات طويلة إلى خوادم سحابية مركزية.</p>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>الحوسبة السحابية (Cloud Computing)</th>
+              <th>الحوسبة الطرفية (Edge Computing)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>مكان المعالجة</strong></td>
+              <td>مراكز بيانات مركزية بعيدة عن المستخدم</td>
+              <td>محليًا عند طرف الشبكة بجانب المستشعرات</td>
+            </tr>
+            <tr>
+              <td><strong>زمن الاستجابة (Latency)</strong></td>
+              <td>مرتفع نسبيًا (50 إلى 200+ مللي ثانية)</td>
+              <td>فائق السرعة (1 إلى 10 مللي ثانية)</td>
+            </tr>
+            <tr>
+              <td><strong>ضغط الشبكة (Bandwidth)</strong></td>
+              <td>عالٍ جدًا بسبب نقل كافة البيانات الخام</td>
+              <td>منخفض جدًا (تُرسل الملخصات الهامة فقط)</td>
+            </tr>
+            <tr>
+              <td><strong>الاعتماد على الإنترنت</strong></td>
+              <td>يتوقف النظام إذا انقطع الاتصال بالسحابة</td>
+              <td>يعمل باستقلالية تامة حتى مع انقطاع الشبكة</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>محاكاة تفاعلية: تأثير المسافة على زمن الاستجابة</h3>
+        <div class="sim-box">
+          <label for="distRange"><strong>المسافة بين الجهاز ووحدة المعالجة:</strong> <span id="distVal">15</span> كم</label>
+          <input type="range" id="distRange" min="1" max="2000" value="15" oninput="updateLatencySim(this.value)">
+          <p><strong>زمن الاستجابة (Latency):</strong> <span id="latVal" style="color: var(--primary); font-weight: bold; font-size: 1.15rem;">3 مللي ثانية (ms)</span></p>
+          <p id="safetyStatus" style="margin-top: 0.4rem; color: #0f766e; font-weight: 600;">معالجة طرفية فورية: مناسبة للقرارات اللحظية الحرجة.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- السؤال الثاني: يوسف عماد حمزة -->
+    <div id="sec2" class="section">
+      <div class="card">
+        <div class="author-banner">
+          <span>إعداد الطالب: <span class="student-name">يوسف عماد حمزة</span></span>
+          <span class="q-tag">السؤال الفرعي الثاني</span>
+        </div>
+        <h2>ما دور أجهزة الاستشعار وإنترنت الأشياء (IoT) في المدن الذكية؟</h2>
+        <p>تُمثل أجهزة الاستشعار وشبكة <strong>إنترنت الأشياء (Internet of Things)</strong> الحواس الرقمية للمدينة الذكية؛ فهي التي تجمع البيانات اللحظية من الشوارع والمباني والشبكات وتنقلها إلى عقد المعالجة الطرفية لاتخاذ القرار.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="num">ملايين</span>
+            <span>المستشعرات المتصلة في البنية التحتية للمدينة الحديثة</span>
+          </div>
+          <div class="stat-box">
+            <span class="num">24 / 7</span>
+            <span>رصد مستمر للحرارة، المرور، جودة الهواء، واستهلاك الطاقة</span>
+          </div>
+          <div class="stat-box">
+            <span class="num">-70%</span>
+            <span>تقليل حجم البيانات المرسلة للسحابة بفضل فلترتها عند عقد الطرف</span>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">نوع المستشعر</th>
+              <th>البيانات التي يجمعها</th>
+              <th>دور الحوسبة الطرفية معه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>كاميرات الرؤية الحاسوبية</strong></td>
+              <td>حركة السيارات والمشاة والحوادث</td>
+              <td>تحليل الفيديو محليًا وتعديل إشارات المرور في أجزاء من الثانية.</td>
+            </tr>
+            <tr>
+              <td><strong>العدادات الذكية (Smart Meters)</strong></td>
+              <td>معدلات استهلاك الكهرباء والمياه</td>
+              <td>اكتشاف التسربات أو الأحمال الزائدة وفصل الدائرة تلقائيًا.</td>
+            </tr>
+            <tr>
+              <td><strong>مستشعرات البيئة والطقس</strong></td>
+              <td>نسبة التلوث، الرطوبة، ودرجة الحرارة</td>
+              <td>تشغيل أنظمة التنبيه المبكر وتنظيم التكييف المركزي في المباني.</td>
+            </tr>
+            <tr>
+              <td><strong>مستشعرات النفايات الذكية</strong></td>
+              <td>مستوى امتلاء صناديق القمامة</td>
+              <td>إرسال إشعارات لسيارات الجمع لتحديد أقصر مسار وتوفير الوقود.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- السؤال الثالث: عصام أبو العلا أحمد -->
+    <div id="sec3" class="section">
+      <div class="card">
+        <div class="author-banner">
+          <span>إعداد الطالب: <span class="student-name">عصام أبو العلا أحمد</span></span>
+          <span class="q-tag">السؤال الفرعي الثالث</span>
+        </div>
+        <h2>ما مزايا الحوسبة الطرفية وتحدياتها (أمن البيانات وحمايتها)؟</h2>
+        <p>تمنح الحوسبة الطرفية المدن الذكية قفزة نوعية في السرعة والأمان، لكنها في المقابل تفرض تحديات تقنية وأمنية تتطلب حلولاً متطورة لحماية البيانات.</p>
+
+        <div class="grid-2">
+          <div class="info-box" style="border-top: 4px solid var(--accent);">
+            <h4>أبرز مزايا الحوسبة الطرفية</h4>
+            <ul>
+              <li><strong>الاستجابة اللحظية:</strong> حاسمة في تطبيقات الطوارئ والمركبات ذاتية القيادة.</li>
+              <li><strong>تعزيز الخصوصية:</strong> معالجة صور الكاميرات والبيانات الشخصية محليًا دون إرسالها عبر الإنترنت العام.</li>
+              <li><strong>توفير تكاليف الاتصال:</strong> تقليل استهلاك النطاق الترددي (Bandwidth) لشبكات الاتصالات.</li>
+              <li><strong>الاعتمادية العالية:</strong> استمرار عمل الخدمات الحيوية حتى عند تعطل الخوادم المركزية.</li>
+            </ul>
+          </div>
+          <div class="info-box" style="border-top: 4px solid var(--gold);">
+            <h4>التحديات ومخاطر أمن البيانات</h4>
+            <ul>
+              <li><strong>اتساع سطح الهجوم:</strong> وجود آلاف الأجهزة الطرفية في أماكن مفتوحة قد يعرضها للاختراق الفيزيائي أو الرقمي.</li>
+              <li><strong>محدودية الموارد:</strong> صغر حجم المعالجات الطرفية مقارنة بمراكز البيانات الضخمة.</li>
+              <li><strong>صعوبة الصيانة والتحديث:</strong> الحاجة لتحديث برمجيات الحماية لآلاف العقد في وقت واحد.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight-note">
+          <strong>طرق حماية البيانات في الحوسبة الطرفية:</strong> تعتمد المدن الذكية على <strong>التشفير من طرف إلى طرف (End-to-End Encryption)</strong>، واستخدام شرائح أمان مدمجة (Hardware Security Modules)، وتطبيق المصادقة الصارمة لكل جهاز متصل بالشبكة.
+        </div>
+      </div>
+    </div>
+
+    <!-- السؤال الرابع: يوسف محمد صابر -->
+    <div id="sec4" class="section">
+      <div class="card">
+        <div class="author-banner">
+          <span>إعداد الطالب: <span class="student-name">يوسف محمد صابر</span></span>
+          <span class="q-tag">السؤال الفرعي الرابع</span>
+        </div>
+        <h2>ما أهم تطبيقات الحوسبة الطرفية في المدن الذكية؟</h2>
+        <p>تُطبق الحوسبة الطرفية اليوم في كبرى مشاريع المدن الذكية الحديثة مثل <strong>العاصمة الإدارية الجديدة في مصر</strong> ومدينة <strong>نيوم</strong>، لتحويل البنية التحتية إلى منظومة ذكية متكاملة:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 25%;">المجال التطبيقي</th>
+              <th>آلية العمل بالحوسبة الطرفية</th>
+              <th>النتيجة المحققة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>إدارة المرور الذكي</strong></td>
+              <td>تحليل تدفق السيارات عند كل تقاطع فورًا وضبط توقيت الإشارات الخضراء.</td>
+              <td>خفض زمن الانتظار والازدحام بنسبة تصل إلى 35%.</td>
+            </tr>
+            <tr>
+              <td><strong>شبكات الطاقة الذكية</strong></td>
+              <td>موازنة توزيع الكهرباء بين المباني والألواح الشمسية لحظيًا.</td>
+              <td>منع انقطاع التيار وتقليل الفاقد الكهربائي.</td>
+            </tr>
+            <tr>
+              <td><strong>إدارة النفايات والنظافة</strong></td>
+              <td>رصد امتلاء الحاويات وتنبيه غرف التحكم عند الحاجة للتفريغ فقط.</td>
+              <td>توفير الوقود والحفاظ على المظهر الحضاري للمدينة.</td>
+            </tr>
+            <tr>
+              <td><strong>السلامة العامة والطوارئ</strong></td>
+              <td>رصد الحرائق أو الحوادث المرورية عبر الكاميرات وإبلاغ الإسعاف تلقائيًا.</td>
+              <td>تقليص زمن وصول فرق الإنقاذ وإنقاذ الأرواح.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>حاسبة تفاعلية: مقارنة نقل البيانات في تطبيقات المدن الذكية</h3>
+        <div class="form-group">
+          <label for="appPreset">اختر التطبيق الذكي:</label>
+          <select id="appPreset" onchange="applyAppPreset()">
+            <option value="traffic">منظومة المرور الذكي (60 كاميرا تقاطع)</option>
+            <option value="energy">شبكة العدادات الذكية (400 مبنى)</option>
+            <option value="waste">إدارة النفايات الذكية (250 حاوية)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="devCount">عدد الأجهزة المتصلة:</label>
+          <input type="number" id="devCount" value="60" min="1">
+        </div>
+        <div class="form-group">
+          <label for="procMode">أسلوب المعالجة:</label>
+          <select id="procMode">
+            <option value="edge">معالجة طرفية (Edge) - سرعة فورية وتوفير 90% من النقل</option>
+            <option value="cloud">معالجة سحابية (Cloud) - نقل كافة البيانات الخام</option>
+          </select>
+        </div>
+        <button class="btn-action" onclick="runCityCalc()">احسب كفاءة النظام</button>
+        <div id="appCalcResult" class="result-panel"></div>
+      </div>
+    </div>
+
+    <!-- السؤال الخامس: أحمد محمد سعد -->
+    <div id="sec5" class="section">
+      <div class="card">
+        <div class="author-banner">
+          <span>إعداد الطالب: <span class="student-name">أحمد محمد سعد</span></span>
+          <span class="q-tag">السؤال الفرعي الخامس</span>
+        </div>
+        <h2>دور الذكاء الاصطناعي وشبكات الـ 5G والقضايا الأخلاقية في المستقبل</h2>
+        <p>يمثل دمج <strong>الذكاء الاصطناعي الطرفي (Edge AI)</strong> مع شبكات الجيل الخامس <strong>(5G)</strong> المحرك الرئيسي لمستقبل المدن الذكية؛ حيث توفر شبكات 5G سرعة نقل هائلة وزمن تأخير شبه معدوم، بينما تمنح خوارزميات التعلم العميق الأجهزة القدرة على الفهم واتخاذ القرار ذاتيًا.</p>
+
+        <h3>التمثيل البصري لتطور سرعة الاستجابة مع تطور الأجيال</h3>
+        <div><strong>الجيل الرابع (4G) + سحابة تقليدية (~60 مللي ثانية):</strong></div>
+        <div class="bar-wrap"><div class="bar-fill" style="width: 100%; background: #64748b;">60 ms</div></div>
+        <div><strong>الجيل الخامس (5G) + حوسبة طرفية (1 إلى 4 مللي ثانية):</strong></div>
+        <div class="bar-wrap"><div class="bar-fill" style="width: 7%;">2 ms (أسرع بـ 30 مرة)</div></div>
+
+        <div class="highlight-note">
+          <strong>القضايا الأخلاقية للذكاء الاصطناعي في المدن الذكية:</strong>
+          <ul style="padding-right: 1.2rem; margin-top: 0.4rem;">
+            <li><strong>حماية خصوصية الأفراد:</strong> عدم استخدام كاميرات المراقبة الذكية في تتبع المواطنين بدون ضوابط قانونية.</li>
+            <li><strong>العدالة وعدم التحيز:</strong> ضمان تدريب نماذج الذكاء الاصطناعي على بيانات متنوعة تخدم جميع أحياء المدينة دون تمييز.</li>
+            <li><strong>الشفافية والمساءلة:</strong> وضوح الجهة المسؤولة عن القرارات الآلية في أنظمة المرور والطوارئ.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- القسم السادس: الخاتمة والملخص الشامل -->
+    <div id="sec6" class="section">
+      <div class="card">
+        <h2>الملخص الشامل لمحاور البحث (إجابة السؤال الرئيسي)</h2>
+        <p>بناءً على ما توصل إليه فريق <strong>"مهندسون المستقبل"</strong> عبر محاور البحث الخمسة، يتلخص دور الحوسبة الطرفية في جعل المدن الذكية <strong>أسرع وأكثر كفاءة وأمانًا</strong> في النقاط التالية:</p>
+
+        <div style="margin-top: 1.2rem;">
+          <div class="summary-step">
+            <strong>1. السرعة الفائقة (تجاوز تأخير السحابة):</strong>
+            نقل معالجة البيانات من الخوادم السحابية البعيدة إلى عقد المعالجة الطرفية بجانب المستشعرات خفّض زمن الاستجابة من عشرات المللي ثانية إلى أقل من 5 مللي ثانية، مما يتيح اتخاذ قرارات لحظية في المرور والسيارات ذاتية القيادة.
+          </div>
+          <div class="summary-step">
+            <strong>2. تكامل الاستشعار وإنترنت الأشياء (IoT):</strong>
+            تعمل ملايين المستشعرات والكاميرات كحواس للمدينة، وتقوم الحوسبة الطرفية بفلترة بياناتها محليًا وتقليل حجم البيانات المرسلة عبر الشبكات بنسبة تصل إلى 70%.
+          </div>
+          <div class="summary-step">
+            <strong>3. الكفاءة التشغيلية وترشيد الموارد:</strong>
+            أثبتت التطبيقات العملية في المدن الحديثة (مثل العاصمة الإدارية الجديدة ونيوم) أن المعالجة الطرفية تمنع التكدس المروري، وتوازن أحمال الكهرباء، وتنظم جمع النفايات بأقل استهلاك للطاقة والوقود.
+          </div>
+          <div class="summary-step">
+            <strong>4. الأمان وحماية الخصوصية:</strong>
+            معالجة البيانات الحساسة محليًا داخل عقد مؤمنة ومشفرة تقلل من مخاطر اعتراض البيانات عبر الإنترنت العام، مع ضمان استمرار عمل الخدمات الحيوية حتى عند انقطاع الاتصال المركزي.
+          </div>
+          <div class="summary-step">
+            <strong>5. المستقبل الذكي والأخلاقي (Edge AI + 5G):</strong>
+            يمثل دمج الذكاء الاصطناعي الطرفي مع شبكات الجيل الخامس (5G) ركيزة المدن المستقبلية، شريطة الالتزام بالضوابط الأخلاقية لحماية خصوصية المواطنين وضمان العدالة والشفافية.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الخاتمة والتوصيات النهائية</h2>
+        <div class="highlight-note">
+          <strong>الخلاصة النهائية:</strong> لا تُلغي الحوسبة الطرفية دور الحوسبة السحابية، بل تتكامل معها في بنية هجينة ذكية؛ حيث تتولى <strong>الحوسبة الطرفية</strong> السرعة والأمان واتخاذ القرار اللحظي في الميدان، بينما تتولى <strong>السحابة</strong> التخزين طويل الأمد وتدريب نماذج الذكاء الاصطناعي الكبرى.
+        </div>
+
+        <h3>توصيات فريق "مهندسون المستقبل"</h3>
+        <ul style="padding-right: 1.3rem; margin-bottom: 1.2rem;">
+          <li>التوسع في دمج وحدات المعالجة الطرفية والذكاء الاصطناعي في مشروعات المدن الذكية المصرية الجديدة.</li>
+          <li>تطبيق معايير التشفير والتحديث الأمني الدوري لحماية عقد إنترنت الأشياء من الهجمات السيبرانية.</li>
+          <li>وضع ميثاق أخلاقي واضح ينظم استخدام الكاميرات الذكية والبيانات الحضرية بما يحفظ خصوصية الأفراد.</li>
+        </ul>
+
+        <h3>المراجع العلمية</h3>
+        <ul style="padding-right: 1.2rem; font-size: 0.9rem; color: var(--text-muted); direction: ltr; text-align: left;">
+          <li>Shi, W. et al. (2016) - Edge Computing: Vision and Challenges, IEEE Internet of Things Journal.</li>
+          <li>Satyanarayanan, M. (2017) - The Emergence of Edge Computing, IEEE Computer.</li>
+          <li>ETSI (2025) - Multi-access Edge Computing (MEC) and 5G Integration in Smart Cities.</li>
+          <li>UN-Habitat (2025) - Smart Cities and Digital Infrastructure Sustainability Report.</li>
+          <li>IEEE Standards Association - Ethical Considerations in Smart City AI Systems.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    مجموعة "مهندسون المستقبل" • مدرسة الدكتور أحمد بهجت الثانوية الإعدادية بنين (إدارة الهرم) • إشراف: أ. أسماء الزيان (2026–2027)
+  </footer>
+
+  <script>
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function updateLatencySim(km) {
+      document.getElementById('distVal').innerText = km;
+      const latency = Math.max(2, Math.round(2 + (km * 0.08)));
+      document.getElementById('latVal').innerText = latency + ' مللي ثانية (ms)';
+      const statusEl = document.getElementById('safetyStatus');
+      if (km <= 50) {
+        statusEl.innerText = 'معالجة طرفية فورية: مناسبة للسيارات ذاتية القيادة وإشارات المرور الذكية.';
+        statusEl.style.color = '#0f766e';
+      } else if (km <= 500) {
+        statusEl.innerText = 'معالجة إقليمية متوسطة: مناسبة لإدارة شبكات الكهرباء والمياه.';
+        statusEl.style.color = '#b45309';
+      } else {
+        statusEl.innerText = 'معالجة سحابية بعيدة: تأخير مرتفع لا يناسب القرارات اللحظية الحرجة.';
+        statusEl.style.color = '#b91c1c';
+      }
+    }
+
+    function applyAppPreset() {
+      const val = document.getElementById('appPreset').value;
+      if (val === 'traffic') document.getElementById('devCount').value = 60;
+      else if (val === 'energy') document.getElementById('devCount').value = 400;
+      else if (val === 'waste') document.getElementById('devCount').value = 250;
+    }
+
+    function runCityCalc() {
+      const devices = parseInt(document.getElementById('devCount').value);
+      const mode = document.getElementById('procMode').value;
+      if (isNaN(devices) || devices <= 0) {
+        alert('يرجى إدخال عدد أجهزة صحيح أكبر من الصفر.');
+        return;
+      }
+      const rawDataMB = devices * 1.5;
+      const sentDataMB = mode === 'edge' ? rawDataMB * 0.1 : rawDataMB;
+      const latency = mode === 'edge' ? 4 : 110;
+
+      const box = document.getElementById('appCalcResult');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <strong>نتائج تحليل الأداء لـ (${devices}) جهاز متصل:</strong><br>
+        • حجم البيانات المرسلة عبر الشبكة: <strong>${sentDataMB.toFixed(1)} ميجابايت/ثانية</strong> (من أصل ${rawDataMB.toFixed(1)} ميجابايت)<br>
+        • زمن اتخاذ القرار المتوقع: <strong>${latency} مللي ثانية (ms)</strong>
+      `;
+    }
+  </script>
+</body>
+</html>
